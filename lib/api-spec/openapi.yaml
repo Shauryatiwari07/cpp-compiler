@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: compiler
+    description: C++ compile and run operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /compile:
+    post:
+      operationId: compileAndRun
+      tags: [compiler]
+      summary: Compile and run C++ code
+      description: Compiles the given C++ source with clang++ and runs the resulting binary, returning stdout/stderr/exit information.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompileInput"
+      responses:
+        "200":
+          description: Compile/run result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompileResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +60,54 @@ components:
           type: string
       required:
         - status
+    CompileInput:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 100000
+          description: C++ source code to compile and run
+        stdin:
+          type: string
+          maxLength: 20000
+          description: Optional standard input fed to the running program
+    CompileResult:
+      type: object
+      required:
+        - success
+        - stdout
+        - stderr
+        - compileOutput
+        - exitCode
+        - timedOut
+      properties:
+        success:
+          type: boolean
+          description: True if compilation succeeded and the program ran (regardless of the program's own exit code)
+        stdout:
+          type: string
+        stderr:
+          type: string
+        compileOutput:
+          type: string
+          description: Output from the compiler (warnings/errors). Empty if compilation succeeded cleanly.
+        exitCode:
+          type: ["integer", "null"]
+          description: Exit code of the compiled program, null if it never ran or was killed
+        timedOut:
+          type: boolean
+          description: True if execution was killed for exceeding the time limit
+        durationMs:
+          type: integer
+          description: Wall-clock time in milliseconds for compile+run
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
 

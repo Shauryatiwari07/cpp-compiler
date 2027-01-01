@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --terminal: #0f172a;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-fg: #ffffff;
+}
+
+.dark {
+  --bg: #0b0e14;
+  --surface: #111620;
+  --surface-alt: #161c28;
+  --terminal: #07090e;
+  --border: #1e2636;
+  --text: #e2e8f0;
+  --text-muted: #8b95a7;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-fg: #0b0e14;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+/* CodeMirror polish */
+.cm-editor {
+  height: 100%;
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace !important;
+  outline: none !important;
+}
+
+.cm-scroller {
+  overflow: auto;
+  line-height: 1.6;
+}
+
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.dark .cm-editor,
+.dark .cm-gutters {
+  background-color: var(--surface) !important;
+}
+
+.dark .cm-gutters {
+  border-right: 1px solid var(--border) !important;
+  color: #4b5563 !important;
+}
+
+.dark .cm-activeLine {
+  background-color: rgba(245, 158, 11, 0.06) !important;
+}
+
+.dark .cm-activeLineGutter {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  color: #f59e0b !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Resize handle */
+.resize-handle-v {
+  width: 5px;
+  background: var(--border);
+  cursor: col-resize;
+  transition: background-color 150ms ease;
+  position: relative;
+  z-index: 10;
+}
+
+.resize-handle-v:hover,
+.resize-handle-v[data-resize-handle-active] {
+  background: var(--accent);
+}
+
+.resize-handle-h {
+  height: 5px;
+  background: var(--border);
+  cursor: row-resize;
+  transition: background-color 150ms ease;
+  position: relative;
+  z-index: 10;
+}
+
+.resize-handle-h:hover,
+.resize-handle-h[data-resize-handle-active] {
+  background: var(--accent);
+}
